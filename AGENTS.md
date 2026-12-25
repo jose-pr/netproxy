@@ -14,9 +14,8 @@
 
 One venv per interpreter in `.pyvenv/<version>-<os>-<arch>/`
 (`dotagents pyvenv`, `dotagents pyvenv 3.9`). Dependencies come from PyPI
-(add `-e ../sslcontext` to work on both at once), except proxylib 2, which
-is not released yet: install it from a checkout of its `v2` branch and
-netproxy with `--no-deps`.
+(add `-e ../sslcontext` to work on both at once); proxylib 2 is released
+(2.0.2 on PyPI), so no checkout of its `v2` branch is needed.
 
 ```bash
 .pyvenv/<tag>/Scripts/python -m pip install -e ".[dev]"
