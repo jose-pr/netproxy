@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Configuration files are read with anycfg 0.15 (`anycfg>=0.15.1,<0.16`, also in the `yaml`
+  extra), so netproxy installs beside packages that need anycfg 0.15. A `.cfg` file still
+  reads as TOML unless its first line names a format (`#!ini`, `#!yaml`, `#!json`).
+
 ## [0.3.1] - 2026-10-22
 
 ### Changed
