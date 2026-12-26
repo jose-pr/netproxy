@@ -7,8 +7,8 @@
 ## Layout
 
 - `src/netproxy/` — the package; `cli/` is the command line (extra `cli`).
-- `tests/` — loopback tests; `tests/data/` is a throwaway test PKI (CA,
-  server, RSA and P-256 clients), never real credentials.
+- `tests/` — loopback tests; `tests/pki.py` generates a throwaway test PKI (CA,
+  server, RSA and P-256 clients) on each run; no key or certificate is committed.
 
 ## Environment
 

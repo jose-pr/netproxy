@@ -3,12 +3,11 @@ from __future__ import annotations
 import socket
 import ssl
 import threading
-from pathlib import Path
 from typing import Iterator, NamedTuple
 
 import pytest
 
-DATA = Path(__file__).parent / "data"
+from pki import DATA
 
 
 def data(name: str) -> bytes:
