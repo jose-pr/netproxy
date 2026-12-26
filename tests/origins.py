@@ -6,9 +6,8 @@ import json
 import ssl
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 
-DATA = Path(__file__).parent / "data"
+from pki import DATA
 
 
 class _Handler(BaseHTTPRequestHandler):

@@ -35,7 +35,17 @@ yaml = ["anycfg[yaml]>=0.15,<0.16"]
 # PcapRecorder; TCPFlowWriter was added in pktcap 0.1.2.
 capture = ["pktcap>=0.1.2,<0.2"]
 # dukpy executes generated PAC scripts in the tests.
-dev = ["black", "build", "pytest", "dukpy", "netproxy[cli,capture,yaml]"]
+dev = [
+    "black",
+    "build",
+    "pytest",
+    "dukpy",
+    "netproxy[cli,capture,yaml]",
+    # The test certificates are generated at test time. Windows on ARM64 has no
+    # cryptography wheel after 46.0.3 for Python below 3.11.
+    "cryptography<=46.0.3; sys_platform == 'win32' and platform_machine == 'ARM64' and python_version < '3.11'",
+    "cryptography; sys_platform != 'win32' or platform_machine != 'ARM64' or python_version >= '3.11'",
+]
 docs = ["mkdocs", "mkdocs-material", "mkdocstrings[python]"]
 
 [project.scripts]
